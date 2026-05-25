@@ -1,0 +1,5 @@
+# Local development: Postgres only (run Next.js with `npm run dev` on the host)
+services:
+  postgres:
+    ports:
+      - "${POSTGRES_HOST_PORT:-5434}:5432"

@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "standalone",
+  outputFileTracingIncludes: {
+    "/*": ["./generated/prisma/**/*", "./prisma/**/*"],
+  },
 };
 
 export default nextConfig;

@@ -9,34 +9,74 @@ A modern todo app built with Next.js, React, PostgreSQL, Prisma, drag-and-drop r
 - Strikethrough styling for completed tasks
 - Animated list interactions (GSAP)
 
-## Local setup
+## Local development (host + Postgres in Docker)
 
 ```bash
-# Start Postgres (Docker)
-docker compose up -d
+cp .env.example .env
 
-# Apply database migrations
+# Postgres only on port 5434 (avoids conflict with local Postgres on 5432)
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d postgres
+
 npx prisma migrate dev
-
-# Start the app
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Environment
+## Docker production stack (EC2 / VPS)
 
-Copy `.env.example` to `.env` and set:
+Runs **both** the Next.js app and Postgres in Docker. Migrations run automatically on container start.
 
-```env
-DATABASE_URL="postgresql://todoapp:todoapp@127.0.0.1:5434/todoapp?schema=public"
+### 1. On your EC2 instance
+
+```bash
+# Install Docker + Docker Compose plugin (Amazon Linux 2023 example)
+sudo yum update -y
+sudo yum install -y docker
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER
+# Log out and back in so group membership applies
+
+# Clone and configure
+git clone git@github.com:Piyush142/TodoRailwayDemo.git
+cd TodoRailwayDemo
+cp .env.production.example .env
+# Edit .env — set a strong POSTGRES_PASSWORD
 ```
 
-Port `5434` avoids conflicts if you already have Postgres running locally on `5432`.
+### 2. Open security group port
+
+Allow inbound **TCP 3000** (or 80/443 if you add nginx in front).
+
+### 3. Build and start
+
+```bash
+docker compose up -d --build
+```
+
+App: `http://<EC2_PUBLIC_IP>:3000`
+
+### Useful commands
+
+```bash
+docker compose logs -f app
+docker compose ps
+docker compose down
+docker compose up -d --build   # rebuild after code changes
+```
+
+## Environment files
+
+| File | Purpose |
+|------|---------|
+| `.env.example` | Local dev (`npm run dev`) |
+| `.env.production.example` | Docker production on EC2 |
 
 ## Scripts
 
 - `npm run dev` — development server
 - `npm run build` — production build
-- `npm run start` — run production server
+- `npm run start` — run production server (without Docker)
 - `npm run lint` — ESLint
+- `npm run db:migrate` — apply migrations (`prisma migrate deploy`)
+- `npm run db:generate` — regenerate Prisma client
