@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: todoapp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: todoapp
+      POSTGRES_USER: todoapp
+      POSTGRES_PASSWORD: todoapp
+    ports:
+      - "5434:5432"
+    volumes:
+      - todoapp-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  todoapp-postgres-data:

@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TodoRailwayDemo
 
-## Getting Started
+A modern todo app built with Next.js, React, PostgreSQL, Prisma, drag-and-drop reordering, and GSAP animations.
 
-First, run the development server:
+## Features
+
+- Add, complete, delete, and reorder todos
+- Drag-and-drop sorting with persistence
+- Strikethrough styling for completed tasks
+- Animated list interactions (GSAP)
+
+## Local setup
 
 ```bash
+# Start Postgres (Docker)
+docker compose up -d
+
+# Apply database migrations
+npx prisma migrate dev
+
+# Start the app
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env` and set:
 
-## Learn More
+```env
+DATABASE_URL="postgresql://todoapp:todoapp@127.0.0.1:5434/todoapp?schema=public"
+```
 
-To learn more about Next.js, take a look at the following resources:
+Port `5434` avoids conflicts if you already have Postgres running locally on `5432`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` — development server
+- `npm run build` — production build
+- `npm run start` — run production server
+- `npm run lint` — ESLint
